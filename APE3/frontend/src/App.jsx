@@ -25,42 +25,25 @@ function App() {
     setLogs(prev => [{ hora, mensaje }, ...prev]);
   };
 
-  // Ejecuta un proceso específico asignado por la práctica
-  const ejecutarProcesoEspecifico = async (id, cantidad, esDeposito) => {
-    const operacionTexto = esDeposito ? `Depósito de $${cantidad}` : `Retiro de $${cantidad}`;
-
-    if (!esDeposito && cantidad > saldo) {
-      alert(`Operación rechazada: El Proceso #${id} intenta retirar $${cantidad}, pero el saldo actual es de $${saldo}.`);
-      agregarLog(` Proceso #${id} intenta ${operacionTexto} -> Rechazado por saldo insuficiente.`);
-      return;
-    }
-
-    try {
-      const res = await fetch(`http://localhost:8080/api/cajero/operar?id=${id}&cantidad=${cantidad}&esDeposito=${esDeposito}`, {
-        method: 'POST'
-      });
-      const text = await res.text();
-
-      if (!res.ok) {
-        agregarLog(` Proceso #${id} [HTTP ${res.status}]: ${text}`);
-      } else {
-        agregarLog(` Proceso #${id}: ${text}`);
-      }
-      obtenerSaldo();
-    } catch (e) {
-      agregarLog(` Error de comunicación al ejecutar el Proceso #${id}`);
-    }
-  };
-
-  // Lanza los 3 procesos concurrentes de la práctica simultáneamente en el Backend
   const ejecutarSimulacionCompleta = async () => {
     try {
       const res = await fetch('http://localhost:8080/api/cajero/simular-practica', { method: 'POST' });
       const text = await res.text();
-      agregarLog(`⚙️ SIMULACIÓN OFICIAL LANZADA: Procesos 1, 2 y 3 ejecutados en paralelo.`);
+      agregarLog(`⚡ SIMULACIÓN CONCURRENTE LANZADA: Hilos 1, 2 y 3 ejecutados en paralelo.`);
       setTimeout(obtenerSaldo, 500);
     } catch (e) {
-      agregarLog(`❌ Error al conectar con el servidor para la simulación.`);
+      agregarLog(` Error al conectar con el servidor para la simulación.`);
+    }
+  };
+
+  const reiniciarSaldo = async () => {
+    try {
+      const res = await fetch('http://localhost:8080/api/cajero/reiniciar', { method: 'POST' });
+      const text = await res.text();
+      agregarLog(` ${text}`);
+      obtenerSaldo();
+    } catch (e) {
+      agregarLog(` Error al reiniciar el saldo.`);
     }
   };
 
@@ -68,26 +51,19 @@ function App() {
     <>
       <section className="panel">
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '100%' }}>
-          <span style={{ fontSize: '0.75rem', fontWeight: 'bold', textTransform: 'uppercase', color: 'var(--ink-muted)', letterSpacing: '2px' }}>
-            Controles de Procesos del Ejercicio
-          </span>
-          <div className="actions" style={{ flexWrap: 'wrap', gap: '12px' }}>
-            <button onClick={() => ejecutarProcesoEspecifico(1, 300.00, false)} className="btn-danger">
-              <span>Proceso 1: Retirar $300</span>
+
+          <div className="actions" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+            <button 
+              onClick={ejecutarSimulacionCompleta} 
+              style={{ background: '#3b82f6', color: 'white', border: 'none', padding: '14px 24px', borderRadius: '3px', fontWeight: 'bold', cursor: 'pointer', flex: '1', minWidth: '220px' }}
+            >
+              <span> Ejecutar Simulación Concurrente (P1, P2, P3)</span>
             </button>
-            <button onClick={() => ejecutarProcesoEspecifico(2, 250.00, false)} className="btn-danger">
-              <span>Proceso 2: Retirar $250</span>
-            </button>
-            <button onClick={() => ejecutarProcesoEspecifico(3, 200.00, true)} className="btn-success">
-              <span>Proceso 3: Depositar $200</span>
-            </button>
-            <button onClick={async () => {
-              const res = await fetch('http://localhost:8080/api/cajero/reiniciar', { method: 'POST' });
-              const text = await res.text();
-              agregarLog(`🔄 ${text}`);
-              obtenerSaldo();
-            }} style={{ background: '#64748b', color: 'white', border: 'none', padding: '14px 20px', borderRadius: '3px', fontWeight: 'bold', cursor: 'pointer' }}>
-              <span>🔄 Reiniciar Saldo ($1000)</span>
+            <button 
+              onClick={reiniciarSaldo} 
+              style={{ background: '#64748b', color: 'white', border: 'none', padding: '14px 20px', borderRadius: '3px', fontWeight: 'bold', cursor: 'pointer' }}
+            >
+              <span> Reiniciar Saldo ($1000)</span>
             </button>
           </div>
         </div>
@@ -108,7 +84,7 @@ function App() {
 
       <section className="log-section">
         <div className="log-header">
-          <h2>Bitacora de operaciones concurrentes</h2>
+          <h2>Bitácora de operaciones concurrentes</h2>
           <span className="card-tag">{logs.length} eventos registrados</span>
         </div>
         <div className="log-container">

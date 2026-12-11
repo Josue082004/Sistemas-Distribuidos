@@ -1,0 +1,13 @@
+
+# Artefactos de compilación e imágenes temporales de práctica
+consenso-bft/bin/
+*.class
+
+# Compilación, bases de datos locales y zips pesados
+bin/
+*.class
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+APE5/mosquitto/data/
