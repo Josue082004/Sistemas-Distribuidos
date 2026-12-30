@@ -30,7 +30,7 @@ services:
     restart: unless-stopped
 
   db_usuarios:
-    image: postgres:16-alpineS
+    image: postgres:16-alpine
     container_name: siged_db_usuarios
     environment:
       POSTGRES_DB: usuarios_db
