@@ -1,0 +1,22 @@
+x-nodo: &nodo
+  build: .
+  environment:
+    ALGORITMO: ${ALGORITMO:-cristian}
+  init: true
+
+services:
+  nodo1:
+    <<: *nodo
+    command: ["--node-id", "1", "--offset", "0"]
+  nodo2:
+    <<: *nodo
+    command: ["--node-id", "2", "--offset", "-120"]
+  nodo3:
+    <<: *nodo
+    command: ["--node-id", "3", "--offset", "95"]
+  nodo4:
+    <<: *nodo
+    command: ["--node-id", "4", "--offset", "-60"]
+  nodo5:
+    <<: *nodo
+    command: ["--node-id", "5", "--offset", "180"]

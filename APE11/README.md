@@ -27,6 +27,7 @@ El proyecto fuente está en
 - Docker con el plugin Docker Compose.
 - Node.js 18 o superior y npm para el frontend.
 - JDK/Maven solo si se desea ejecutar un microservicio Java fuera de Docker.
+- JDK 11 o superior para compilar y ejecutar el simulador BFT.
 
 ## Levantar los servicios con Docker Compose
 
@@ -62,6 +63,34 @@ npm run dev
 
 Abre `http://localhost:5173`. El archivo de ejemplo configura
 `VITE_GATEWAY_URL=http://localhost:4000/graphql`.
+
+## Ejecutar la simulación de fallas bizantinas
+
+El simulador se ejecuta por separado, sin Maven ni Docker. Desde la raíz del
+repositorio:
+
+```bash
+cd APE11/Sistema_Plataforma_de_Cursos_Microservicios/consenso-bft
+mkdir -p bin
+javac -encoding UTF-8 -cp lib/jfreechart-1.5.4.jar -sourcepath src -d bin \
+  src/ec/edu/unl/lms/bft/presentation/AplicacionConsensoBFT.java
+java -Djava.awt.headless=true -cp "bin:lib/jfreechart-1.5.4.jar" \
+  ec.edu.unl.lms.bft.presentation.AplicacionConsensoBFT
+```
+
+En Windows, reemplaza `:` por `;` en el classpath del comando `java`. La
+biblioteca JFreeChart utilizada para el gráfico ya está incluida en `lib/`.
+
+El programa comprueba las direcciones de salud configuradas y después simula
+cuatro rondas para cada escenario con 0, 1 y 2 nodos bizantinos. Muestra los
+votos y una tabla comparativa, y sobrescribe `resultados_bft_lms.png` en el
+directorio actual. Para cuatro nodos, la condición `N >= 3f + 1` se cumple
+para `f = 0` y `f = 1`, pero no para `f = 2`.
+
+Las comprobaciones de salud son informativas: los nodos permanecen activos en
+la simulación aunque los servicios no respondan. Las URL están fijadas en el
+código y no todas coinciden con los puertos del Compose principal; por eso
+un mensaje sin respuesta no impide ejecutar la simulación.
 
 ## URLs locales
 

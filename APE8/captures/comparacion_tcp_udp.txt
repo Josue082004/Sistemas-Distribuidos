@@ -1,0 +1,2 @@
+UDP  | n=50 | avg=0.061ms | p95=0.115ms | max=0.206ms
+TCP  | n=50 | avg=0.252ms | p95=0.230ms | max=6.733ms

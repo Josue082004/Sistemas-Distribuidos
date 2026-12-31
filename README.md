@@ -22,6 +22,7 @@ microservicios.
 | 5 | Telemetría de vehículos con MQTT y persistencia SQLite | Python, Mosquitto y SQLite | [Ver guía](APE5-6/README_APE5.md) |
 | 6 | Integración de MQTT con RabbitMQ y consumidores Java | Python, RabbitMQ y Spring Boot | [Ver guía](APE5-6/README_APE6.md) |
 | 7 | Comparación de algoritmos y mecanismos de sincronización | Investigación y análisis | [Ver guía](APE7/README.md) |
+| 8 | Sincronización de relojes físicos y lógicos | Python, Docker y análisis de tráfico con Wireshark | [Ver guía](APE8/README.md) |
 | 10 | Elección de coordinador mediante el algoritmo Bully | Simulación Java e informe | [Ver guía](APE10/README.md) |
 | 11 | Plataforma de cursos con arquitectura de microservicios | React, GraphQL, Node.js, Spring Boot y Docker | [Ver guía](APE11/README.md) |
 
